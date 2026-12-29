@@ -22,7 +22,7 @@ class UnusedFilesPlugin(BasePlugin):
 
     def _matches_type(self, str):
         types = self.config['file_types']
-        return not types or (str and str.endswith(tuple(types)))
+        return bool(str) and (not types or str.endswith(tuple(types)))
 
     def _rewrite_ref(self, ref, page_uri):
         ref = urllib.parse.unquote(ref)
